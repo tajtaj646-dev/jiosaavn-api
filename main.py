@@ -84,11 +84,6 @@ def create_app() -> FastAPI:
         """
         return HTMLResponse(content=html_page)
 
-    @fastapi_app.get("/music", response_class=HTMLResponse, tags=["Music"])
-    async def music_page():
-        with open(os.path.join(os.path.dirname(__file__), "music.html"), encoding="utf-8") as file:
-            return HTMLResponse(content=file.read())
-
     # Health check
     @fastapi_app.get("/ping", tags=["Health Check"])
     async def health_check() -> (
